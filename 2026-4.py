@@ -15,19 +15,17 @@ def split_check(split):
             if len(letters) == 3 or (len(letters) == 2 and '?' not in letters):
                 return 0
     return len(split[0])
-    
+
+def checking(line):
+    for subl in range(len(line)):
+        test_split = line_splitting(line, subl+1)
+        if split_check(test_split) != 0:
+            return split_check(test_split)   
+            
 answers = 0
 real_input = ''
 for line in lines:
     real_input += line
-    for subl in range(len(line)):
-        test_split = line_splitting(line, subl+1)
-        if split_check(test_split) != 0:
-            answers += split_check(test_split)
-            break
-
-for subl in range(len(real_input)):
-    test_split = line_splitting(real_input, subl+1)
-    if split_check(test_split) != 0:
-        print(answers, split_check(test_split))
-        break
+    answers += checking(line)
+    
+print(answers, checking(real_input))
