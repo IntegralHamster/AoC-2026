@@ -51,25 +51,16 @@ starting_options = [0]
 while True:
     current_options = []
     for option in starting_options:
-        if one_to_nine(option) not in current_options:
-            current_options.append(one_to_nine(option))
-        if zero_to_nine(option) not in current_options:
-            current_options.append(zero_to_nine(option))
-        if multi_nine(option) not in current_options:
-            current_options.append(multi_nine(option))
-        if multi_seven(option) not in current_options:
-            current_options.append(multi_seven(option))
-        if bksp(option) not in current_options:
-            current_options.append(bksp(option))
-        if three(option) not in current_options:
-            current_options.append(three(option))
-        if six(option) not in current_options:
-            current_options.append(six(option))
-        if octal(option) not in current_options:
-            current_options.append(octal(option))
-        if div_by_two(option) not in current_options:
-            current_options.append(div_by_two(option))
-    starting_options = [i for i in current_options]
+        current_options.append(one_to_nine(option))
+        current_options.append(zero_to_nine(option))
+        current_options.append(multi_nine(option))
+        current_options.append(multi_seven(option))
+        current_options.append(bksp(option))
+        current_options.append(three(option))
+        current_options.append(six(option))
+        current_options.append(octal(option))
+        current_options.append(div_by_two(option))
+    starting_options = [i for i in set(current_options)]
     print(sum(starting_options))
     if sum(starting_options) in past_sums:
         break
